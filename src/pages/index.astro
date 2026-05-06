@@ -96,15 +96,17 @@ section {
     padding: 4rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
 .hero {
     position: relative;
+    min-height: 60vh;
 }
 
 .hero-inner {
     max-width: 1000px;
+    padding-top: 4rem;
 }
 
 .hero-text h1 {
@@ -228,7 +230,8 @@ section {
 
 .work-img-placeholder {
     height: 250px;
-    background: var(--bg-accent);
+    width: 100%;
+    object-fit: cover;
     border: 1px solid var(--border-color);
     transition: transform 0.3s ease;
 }
@@ -269,6 +272,7 @@ section {
 .contact {
     text-align: center;
     align-items: center;
+    padding-top: 2rem;
 }
 
 .contact-title {
@@ -361,7 +365,6 @@ section {
         <li><a href="#home" class="nav-item active">01. Home</a></li>
         <li><a href="#work" class="nav-item">02. Work</a></li>
         <li><a href="#about" class="nav-item">03. About</a></li>
-        <li><a href="#contact" class="nav-item">04. Contact</a></li>
     </ul>
 </nav>
 
@@ -388,7 +391,7 @@ section {
                     <p>Experimental UI for a futuristic city simulation.</p>
                     <span class="work-tag">WebGL</span> <span class="work-tag">Three.js</span>
                 </div>
-                <div class="work-img-placeholder"></div>
+                <img src="/images/neo-tokyo.jpg" alt="Neo-Tokyo Interface" class="work-img-placeholder" />
             </div>
             <div class="work-item">
                 <div class="work-num">02</div>
@@ -397,7 +400,7 @@ section {
                     <p>A minimalist operating system concept built for the web.</p>
                     <span class="work-tag">React</span> <span class="work-tag">Framer Motion</span>
                 </div>
-                <div class="work-img-placeholder"></div>
+                <img src="/images/aether-os.jpg" alt="Aether OS" class="work-img-placeholder" />
             </div>
             <div class="work-item">
                 <div class="work-num">03</div>
@@ -406,7 +409,7 @@ section {
                     <p>Complete visual overhaul for a sustainable tech startup.</p>
                     <span class="work-tag">Branding</span> <span class="work-tag">UI Design</span>
                 </div>
-                <div class="work-img-placeholder"></div>
+                <img src="/images/zenith-brand.jpg" alt="Zenith Brand Identity" class="work-img-placeholder" />
             </div>
         </div>
     </section>
@@ -427,22 +430,21 @@ section {
                         <h4>Expertise</h4>
                         <p>Frontend Architecture, Creative Coding, Design Systems, and Motion Graphics.</p>
                     </div>
+                    <div class="detail-box">
+                        <h4>Contact</h4>
+                        <p><a href="mailto:hello@janedoe.com" class="email-link">hello@janedoe.com</a></p>
+                        <div class="social-footer">
+                            <a href="#">Twitter</a>
+                            <a href="#">GitHub</a>
+                            <a href="#">Dribbble</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="contact">
-        <div class="contact-container">
-            <h2 class="contact-title">Let's build something <br><span>extraordinary.</span></h2>
-            <a href="mailto:hello@janedoe.com" class="email-link">hello@janedoe.com</a>
-            <div class="social-footer">
-                <a href="#">Twitter</a>
-                <a href="#">GitHub</a>
-                <a href="#">Dribbble</a>
-            </div>
-        </div>
-    </section>
+    
 </main>
 
 <script>
