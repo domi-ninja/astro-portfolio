@@ -1,0 +1,495 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Creative Portfolio | Jane Doe">
+<style>
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-accent: #111111;
+    --text-main: #e0e0e0;
+    --text-muted: #888888;
+    --accent-color: #ff3e00;
+    --border-color: #222222;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent-color);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease;
+}
+
+.side-nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    width: 80px;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+    z-index: 100;
+    background: var(--bg-dark);
+}
+
+.nav-logo {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 1rem 0;
+    font-weight: 600;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: var(--text-main);
+}
+
+.main-content {
+    margin-left: 80px;
+}
+
+section {
+    min-height: 100vh;
+    padding: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero {
+    position: relative;
+}
+
+.hero-inner {
+    max-width: 1000px;
+}
+
+.hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 10vw, 8rem);
+    line-height: 0.9;
+    margin-bottom: 1rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.hero-tagline {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.btn-minimal {
+    text-decoration: none;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 1rem 2rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.btn-minimal:hover {
+    background: var(--text-main);
+    color: var(--bg-dark);
+    border-color: var(--text-main);
+}
+
+.glitch {
+    position: relative;
+}
+
+.glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch::before {
+    color: #0ff;
+    z-index: -1;
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+}
+
+.glitch::after {
+    color: #f0f;
+    z-index: -2;
+    animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) reverse both infinite;
+}
+
+@keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+.section-label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-muted);
+    margin-bottom: 4rem;
+}
+
+.work-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6rem;
+}
+
+.work-item {
+    display: grid;
+    grid-template-columns: 80px 1fr 400px;
+    align-items: center;
+    gap: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 2rem;
+    transition: opacity 0.3s;
+}
+
+.work-num {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+
+.work-details h3 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.work-details p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.work-tag {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    border: 1px solid var(--border-color);
+    padding: 2px 8px;
+    margin-right: 5px;
+    color: var(--text-muted);
+}
+
+.work-img-placeholder {
+    height: 250px;
+    background: var(--bg-accent);
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+}
+
+.work-item:hover .work-img-placeholder {
+    transform: scale(1.05);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 4rem;
+}
+
+.about-body .lead {
+    font-size: 2rem;
+    line-height: 1.4;
+    margin-bottom: 3rem;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.detail-box h4 {
+    font-family: var(--font-heading);
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.detail-box p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.contact {
+    text-align: center;
+    align-items: center;
+}
+
+.contact-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 3rem;
+}
+
+.contact-title span {
+    color: var(--accent-color);
+}
+
+.email-link {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--text-main);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent-color);
+    transition: all 0.3s;
+}
+
+.email-link:hover {
+    opacity: 0.7;
+}
+
+.social-footer {
+    margin-top: 4rem;
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.social-footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.social-footer a:hover {
+    color: var(--text-main);
+}
+
+@media (max-width: 768px) {
+    .side-nav {
+        width: 100%;
+        height: 60px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        flex-direction: row;
+        padding: 0 2rem;
+    }
+
+    .nav-links {
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+    .nav-item {
+        writing-mode: horizontal-tb;
+        transform: none;
+        padding: 0;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    section {
+        padding: 2rem;
+    }
+
+    .work-item {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .work-img-placeholder {
+        height: 200px;
+    }
+}
+</style>
+
+<div class="cursor"></div>
+
+<nav class="side-nav">
+    <div class="nav-logo">JD</div>
+    <ul class="nav-links">
+        <li><a href="#home" class="nav-item active">01. Home</a></li>
+        <li><a href="#work" class="nav-item">02. Work</a></li>
+        <li><a href="#about" class="nav-item">03. About</a></li>
+        <li><a href="#contact" class="nav-item">04. Contact</a></li>
+    </ul>
+</nav>
+
+<main class="main-content">
+    <section id="home" class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="JANE DOE">JANE DOE</h1>
+                <p class="hero-tagline">Visual Storyteller & Interactive Developer</p>
+                <div class="hero-cta">
+                    <a href="#work" class="btn-minimal">Explore Archive</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="work">
+        <h2 class="section-label">Selected Works</h2>
+        <div class="work-list">
+            <div class="work-item">
+                <div class="work-num">01</div>
+                <div class="work-details">
+                    <h3>Neo-Tokyo Interface</h3>
+                    <p>Experimental UI for a futuristic city simulation.</p>
+                    <span class="work-tag">WebGL</span> <span class="work-tag">Three.js</span>
+                </div>
+                <div class="work-img-placeholder"></div>
+            </div>
+            <div class="work-item">
+                <div class="work-num">02</div>
+                <div class="work-details">
+                    <h3>Aether OS</h3>
+                    <p>A minimalist operating system concept built for the web.</p>
+                    <span class="work-tag">React</span> <span class="work-tag">Framer Motion</span>
+                </div>
+                <div class="work-img-placeholder"></div>
+            </div>
+            <div class="work-item">
+                <div class="work-num">03</div>
+                <div class="work-details">
+                    <h3>Zenith Brand Identity</h3>
+                    <p>Complete visual overhaul for a sustainable tech startup.</p>
+                    <span class="work-tag">Branding</span> <span class="work-tag">UI Design</span>
+                </div>
+                <div class="work-img-placeholder"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-header">
+                <h2 class="section-label">About</h2>
+            </div>
+            <div class="about-body">
+                <p class="lead">I bridge the gap between aesthetics and functionality, creating digital experiences that feel alive.</p>
+                <div class="about-details">
+                    <div class="detail-box">
+                        <h4>Approach</h4>
+                        <p>Minimalism driven by purpose. I believe in removing the noise to amplify the signal.</p>
+                    </div>
+                    <div class="detail-box">
+                        <h4>Expertise</h4>
+                        <p>Frontend Architecture, Creative Coding, Design Systems, and Motion Graphics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-container">
+            <h2 class="contact-title">Let's build something <br><span>extraordinary.</span></h2>
+            <a href="mailto:hello@janedoe.com" class="email-link">hello@janedoe.com</a>
+            <div class="social-footer">
+                <a href="#">Twitter</a>
+                <a href="#">GitHub</a>
+                <a href="#">Dribbble</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const cursor = document.querySelector('.cursor');
+    
+    document.addEventListener('mousemove', (e) => {
+        if (cursor) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        }
+    });
+
+    const links = document.querySelectorAll('a, .btn-minimal, .work-item');
+    links.forEach(link => {
+        link.addEventListener('mouseenter', () => {
+            if (cursor) {
+                cursor.style.transform = 'scale(3)';
+                cursor.style.backgroundColor = 'rgba(255, 62, 0, 0.2)';
+            }
+        });
+        link.addEventListener('mouseleave', () => {
+            if (cursor) {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.backgroundColor = 'transparent';
+            }
+        });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (window.pageYOffset >= sectionTop - sectionHeight / 3) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.classList.remove('active');
+            if (item.getAttribute('href').slice(1) === current) {
+                item.classList.add('active');
+            }
+        });
+    });
+</script>
+</Layout>
