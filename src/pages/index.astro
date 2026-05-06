@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Layout title="Creative Portfolio | Jane Doe">
@@ -384,33 +387,19 @@ section {
     <section id="work" class="work">
         <h2 class="section-label">Selected Works</h2>
         <div class="work-list">
-            <div class="work-item">
-                <div class="work-num">01</div>
-                <div class="work-details">
-                    <h3>Neo-Tokyo Interface</h3>
-                    <p>Experimental UI for a futuristic city simulation.</p>
-                    <span class="work-tag">WebGL</span> <span class="work-tag">Three.js</span>
+            {posts.map((post, index) => (
+                <div class="work-item">
+                    <div class="work-num">{(index + 1).toString().padStart(2, '0')}</div>
+                    <div class="work-details">
+                        <h3>{post.data.title}</h3>
+                        <p>{post.data.description}</p>
+                        {post.data.tags.map((tag) => (
+                            <span class="work-tag">{tag}</span>
+                        ))}
+                    </div>
+                    <img src={post.data.image} alt={post.data.title} class="work-img-placeholder" />
                 </div>
-                <img src="/images/neo-tokyo.jpg" alt="Neo-Tokyo Interface" class="work-img-placeholder" />
-            </div>
-            <div class="work-item">
-                <div class="work-num">02</div>
-                <div class="work-details">
-                    <h3>Aether OS</h3>
-                    <p>A minimalist operating system concept built for the web.</p>
-                    <span class="work-tag">React</span> <span class="work-tag">Framer Motion</span>
-                </div>
-                <img src="/images/aether-os.jpg" alt="Aether OS" class="work-img-placeholder" />
-            </div>
-            <div class="work-item">
-                <div class="work-num">03</div>
-                <div class="work-details">
-                    <h3>Zenith Brand Identity</h3>
-                    <p>Complete visual overhaul for a sustainable tech startup.</p>
-                    <span class="work-tag">Branding</span> <span class="work-tag">UI Design</span>
-                </div>
-                <img src="/images/zenith-brand.jpg" alt="Zenith Brand Identity" class="work-img-placeholder" />
-            </div>
+            ))}
         </div>
     </section>
 
