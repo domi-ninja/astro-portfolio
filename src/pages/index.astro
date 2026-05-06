@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import { siteConfig } from '../config';
 
 const posts = (await getCollection('posts')).sort((a, b) => a.data.order - b.data.order);
+const initials = siteConfig.author.split(' ').map(n => n[0]).join('');
 ---
 
-<Layout title="Creative Portfolio | Jane Doe">
+<Layout>
 <style>
 :root {
     --bg-dark: #0a0a0a;
@@ -363,11 +365,11 @@ section {
 <div class="cursor"></div>
 
 <nav class="side-nav">
-    <div class="nav-logo">JD</div>
+    <div class="nav-logo">{initials}</div>
     <ul class="nav-links">
-        <li><a href="#home" class="nav-item active">01. Home</a></li>
-        <li><a href="#work" class="nav-item">02. Work</a></li>
-        <li><a href="#about" class="nav-item">03. About</a></li>
+        {siteConfig.navigation.map((item, index) => (
+            <li><a href={item.href} class="nav-item">{(index + 1).toString().padStart(2, '0')}. {item.label}</a></li>
+        ))}
     </ul>
 </nav>
 
@@ -375,10 +377,10 @@ section {
     <section id="home" class="hero">
         <div class="hero-inner">
             <div class="hero-text">
-                <h1 class="glitch" data-text="JANE DOE">JANE DOE</h1>
-                <p class="hero-tagline">Visual Storyteller & Interactive Developer</p>
+                <h1 class="glitch" data-text={siteConfig.author.toUpperCase()}>{siteConfig.author.toUpperCase()}</h1>
+                <p class="hero-tagline">{siteConfig.hero.greeting}</p>
                 <div class="hero-cta">
-                    <a href="#work" class="btn-minimal">Explore Archive</a>
+                    <a href="#work" class="btn-minimal">{siteConfig.hero.cta}</a>
                 </div>
             </div>
         </div>
@@ -409,23 +411,23 @@ section {
                 <h2 class="section-label">About</h2>
             </div>
             <div class="about-body">
-                <p class="lead">I bridge the gap between aesthetics and functionality, creating digital experiences that feel alive.</p>
+                <p class="lead">{siteConfig.about.lead}</p>
                 <div class="about-details">
                     <div class="detail-box">
-                        <h4>Approach</h4>
-                        <p>Minimalism driven by purpose. I believe in removing the noise to amplify the signal.</p>
+                        <h4>{siteConfig.about.approach.title}</h4>
+                        <p>{siteConfig.about.approach.content}</p>
                     </div>
                     <div class="detail-box">
-                        <h4>Expertise</h4>
-                        <p>Frontend Architecture, Creative Coding, Design Systems, and Motion Graphics.</p>
+                        <h4>{siteConfig.about.expertise.title}</h4>
+                        <p>{siteConfig.about.expertise.content}</p>
                     </div>
                     <div class="detail-box">
                         <h4>Contact</h4>
-                        <p><a href="mailto:hello@janedoe.com" class="email-link">hello@janedoe.com</a></p>
+                        <p><a href={`mailto:${siteConfig.email}`} class="email-link">{siteConfig.email}</a></p>
                         <div class="social-footer">
-                            <a href="#">Twitter</a>
-                            <a href="#">GitHub</a>
-                            <a href="#">Dribbble</a>
+                            {siteConfig.socials.map((social) => (
+                                <a href={social.url}>{social.name}</a>
+                            ))}
                         </div>
                     </div>
                 </div>
